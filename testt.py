@@ -1,35 +1,11 @@
-class Student(models.Model):
-    name = models.CharField(max_length=100)
-    age = models.IntegerField()
-    email = models.EmailField()
-    date_joined = models.DateField(auto_now_add=True)
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = '******'
 
-    image = models.ImageField(
-        upload_to="students/",
-        blank=True,
-        null=True
-    )
+# SECURITY WARNING: don't run with debug turned on in production!
+DEBUG = True
 
-    document = models.FileField(
-        upload_to="student_documents/",
-        blank=True,
-        null=True
-    )
-
-    courses = models.ManyToManyField(
-        "courses.Course",
-        blank=True,
-        related_name="enrolled_students"
-    )
-
-    # NEW: Database-level rules for Student
-    class Meta:
-        constraints = [
-            models.CheckConstraint(
-                condition=models.Q(age__gte=5, age__lte=100),
-                name="student_age_between_5_and_100"
-            )
-        ]
-
-    def __str__(self):
-        return self.name
+DB_NAME=student_management
+DB_USER=django_user
+DB_PASSWORD=******
+DB_HOST=127.0.0.1
+DB_PORT=5432
