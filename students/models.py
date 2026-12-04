@@ -1,9 +1,28 @@
 
 from django.db import models
-from django.conf import settings 
+from django.conf import settings
+
+
+# Custom Query set
+class StudentQuerySet(models.QuerySet):
+
+    def adult_students(self):
+        return self.filter(age__gt=25)
+
+    def young_students(self):
+        return self.filter(age__lt=18)
+
+    def order_by_name(self):
+        return self.order_by("name")
+
+    def name_starts_with(self, letter):
+        return self.filter(name__startswith=letter)
+
+
 
 
 class Student(models.Model):
+    objects = StudentQuerySet.as_manager() # added custom query set
     name = models.CharField(max_length=100)
     age = models.IntegerField()
     email = models.EmailField()
@@ -29,12 +48,23 @@ class Student(models.Model):
 
     # Database-level rules for student
     class Meta:
+        ordering = ["name"]
+        verbose_name = "Student"
+        verbose_name_plural = "Students"
         constraints = [
             models.CheckConstraint(
                 condition=models.Q(age__gte=5, age__lte=100),
                 name="student_age_between_5_and_100"
+            ),
+            models.UniqueConstraint(
+                fields=["email"],
+                name="unique_student_email"
             )
         ]
+
+    # Model method to check adult
+    def is_adult(self):
+        return self.age >= 18
 
     def __str__(self):
         return self.name

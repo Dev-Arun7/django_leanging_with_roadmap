@@ -1,0 +1,59 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}
+Student List
+{% endblock %}
+
+{% block content %}
+
+<h2>Student List</h2>
+
+{% if students %}
+
+<ul>
+    {% for student in students %}
+    <li>
+        <a href="{% url 'student_detail' student.id %}">
+            {{ student.name }}
+        </a>
+    </li>
+    {% empty %}
+    <p>No students available.</p>
+    {% endfor %}
+</ul>
+
+{% else %}
+
+<p>No students available.</p>
+
+{% endif %}
+
+<!-- Pagination -->
+{% if is_paginated %}
+
+<div class="pagination">
+
+    {% if page_obj.has_previous %}
+        <a href="?page=1">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    <span>
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    </span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+<p>
+    <a href="{% url 'add_student' %}">Add New Student</a>
+</p>
+
+{% endblock %}
