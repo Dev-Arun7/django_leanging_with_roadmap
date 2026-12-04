@@ -74,4 +74,5 @@ urlpatterns = [
     path("cookie-demo/", views.cookie_demo, name="cookie_demo"),
     path("staff/", StaffListView.as_view(), name="staff-list"),
     path("staff/<int:pk>/",StaffDetailView.as_view(), name="staff-detail"),
+    path("student-count/", views.student_count, name="student_count"),
     ]

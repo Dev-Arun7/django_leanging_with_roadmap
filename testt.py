@@ -1,11 +1,14 @@
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = '******'
+from django.core.management.base import BaseCommand
+from students.models import Student
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
-DB_NAME=student_management
-DB_USER=django_user
-DB_PASSWORD=******
-DB_HOST=127.0.0.1
-DB_PORT=5432
+class Command(BaseCommand):
+
+    help = "Display the total number of students"
+
+    def handle(self, *args, **kwargs):
+        count = Student.objects.count()
+
+        self.stdout.write(
+            self.style.SUCCESS(f"Total students: {count}")
+        )

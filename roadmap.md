@@ -314,6 +314,8 @@ django-learning/
 │   ├── caching.md
 │   ├── logging.md
 │   ├── custom_management_commands.md
+│   ├── lazy_loading.md
+│   ├── defer_only.md
 │   └── advanced_project/
 │
 ├── 25_django_rest_framework/

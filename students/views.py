@@ -21,9 +21,12 @@ from django.contrib.auth.mixins import (
 from django.views.generic import UpdateView
 from django.views.generic import DeleteView
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
+from django.http import HttpResponse
+import logging
 
 
-
+logger = logging.getLogger(__name__)
 
 User = get_user_model()
 
@@ -46,7 +49,7 @@ class StudentListView(ListView):
     model = Student
     template_name = "students/student_list.html"
     context_object_name = "students"
-
+    paginate_by = 5
 
 # Profile page
 @login_required
@@ -428,3 +431,17 @@ class StaffDetailView(LoginRequiredMixin, DetailView):
     model = User
     template_name = "students/staff_detail.html"
     context_object_name = "staff"
+
+
+def student_count(request):
+    count = cache.get("student_count")
+
+    if count is None:
+        logger.info("Student count cache miss. Querying database.")
+        count = Student.objects.count()
+
+        cache.set("student_count", count, timeout=60)
+    else:
+        logger.info("Student count retrieved from cache.")
+
+    return HttpResponse(f"Total students: {count}")
