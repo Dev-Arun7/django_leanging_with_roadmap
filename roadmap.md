@@ -338,7 +338,7 @@ django-learning/
 │   ├── api_errors.md
 │   ├── jwt.md
 │   └── drf_project/
-│
+│  
 ├── 26_api_testing/
 │   ├── postman_basics.md
 │   ├── api_requests.md
