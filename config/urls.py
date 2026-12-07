@@ -21,9 +21,12 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('students/', include('students.urls')),
+    path('api/', include('students.api_urls')),
+    path('course_api/', include('courses.api_urls')),
 ]
 
 # NEW: serve uploaded files during development

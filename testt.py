@@ -1,14 +1,10 @@
-from django.core.management.base import BaseCommand
-from students.models import Student
+from rest_framework.routers import DefaultRouter
+
+from .views import StudentViewSet
 
 
-class Command(BaseCommand):
+router = DefaultRouter()
 
-    help = "Display the total number of students"
+router.register("students", StudentViewSet)
 
-    def handle(self, *args, **kwargs):
-        count = Student.objects.count()
-
-        self.stdout.write(
-            self.style.SUCCESS(f"Total students: {count}")
-        )
+urlpatterns = router.urls

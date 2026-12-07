@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'students.apps.StudentsConfig',  # Changed: use our custom AppConfig
     'courses',
+    'rest_framework',
 ]
 
 MIDDLEWARE = [
