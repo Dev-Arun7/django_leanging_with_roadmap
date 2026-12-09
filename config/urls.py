@@ -27,6 +27,7 @@ urlpatterns = [
     path('students/', include('students.urls')),
     path('api/', include('students.api_urls')),
     path('course_api/', include('courses.api_urls')),
+    path("api-auth/", include("rest_framework.urls"))
 ]
 
 # NEW: serve uploaded files during development
