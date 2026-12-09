@@ -1,10 +1,21 @@
-from rest_framework.routers import DefaultRouter
+from rest_framework.authentication import (
+    SessionAuthentication,
+    BasicAuthentication,
+)
+from rest_framework.viewsets import ModelViewSet
 
-from .views import StudentViewSet
+from .models import Course
+from .serializers import CourseSerializer
+from .permissions import IsStaffOrReadOnly
 
 
-router = DefaultRouter()
+class CourseViewSet(ModelViewSet):
+    queryset = Course.objects.all()
+    serializer_class = CourseSerializer
 
-router.register("students", StudentViewSet)
+    authentication_classes = [
+        SessionAuthentication,
+        BasicAuthentication,
+    ]
 
-urlpatterns = router.urls
+    permission_classes = [IsStaffOrReadOnly]
