@@ -1,21 +1,58 @@
-from rest_framework.authentication import (
-    SessionAuthentication,
-    BasicAuthentication,
-)
-from rest_framework.viewsets import ModelViewSet
+name = "The body gaurd"
 
-from .models import Course
-from .serializers import CourseSerializer
-from .permissions import IsStaffOrReadOnly
+print(name[0])
+print(name[6])
+print(name[10])
+
+print(len("The BodyGuard"))
+print(name[-13])
+print(name[-1])
+
+name[8:12]
+name[0:4]
+name[::2]
+name[0:5:2]
+
+# \n new line 
+# \t space
+
+# Include back slash in string
+
+print(" The BodyGuard \\ is the best album" )
+
+# what is this in python
 
 
-class CourseViewSet(ModelViewSet):
-    queryset = Course.objects.all()
-    serializer_class = CourseSerializer
+name.find('Guard')
 
-    authentication_classes = [
-        SessionAuthentication,
-        BasicAuthentication,
-    ]
+a = "The BodyGuard is the best album"
+b = a.replace('BodyGuard', 'Janet')
 
-    permission_classes = [IsStaffOrReadOnly]
+# give answers for this
+
+name.find('Jasdfasdasdf')
+
+name = "The BodyGuard"
+split_string = (name.split())
+split_string
+
+
+
+
+# -------------------------------------------------------
+
+pattern = r"Body"
+
+# what is this ?? 
+
+s1 = "The BodyGuard is the best album"
+
+# Define the pattern to search for
+pattern = r"Body"
+# Use the search() function to search for the pattern in the string
+result = re.search(pattern, s1)
+# Check if a match was found
+if result:
+    print("Match found!")
+else:
+    print("Match not found.")

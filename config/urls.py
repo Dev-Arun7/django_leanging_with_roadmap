@@ -25,7 +25,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('students/', include('students.urls')),
-    path('api/', include('students.api_urls')),
+    path('students_api/', include('students.api_urls')),
     path('course_api/', include('courses.api_urls')),
     path("api-auth/", include("rest_framework.urls"))
 ]

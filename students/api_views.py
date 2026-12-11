@@ -7,6 +7,10 @@ from .models import Student
 from .serializers import StudentSerializer
 
 from rest_framework.viewsets import ModelViewSet
+from rest_framework.permissions import IsAuthenticated
+from .permissions import IsStaffOrReadOnly
+from .pagination import StudentPagination
+
 from rest_framework.generics import(
     ListCreateAPIView,
     RetrieveUpdateDestroyAPIView,
@@ -24,13 +28,15 @@ from rest_framework.generics import(
 #     serializer_class = StudentSerializer
 
 
+
+# Model view set
 class StudentViewSet(ModelViewSet):
     queryset = Student.objects.all()
     serializer_class = StudentSerializer
 
+    permission_classes = [IsAuthenticated, IsStaffOrReadOnly]
 
-
-
+    pagination_class =StudentPagination
 
 #---------------------------------------------------------------------
 
