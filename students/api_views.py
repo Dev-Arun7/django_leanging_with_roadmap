@@ -10,6 +10,10 @@ from rest_framework.viewsets import ModelViewSet
 from rest_framework.permissions import IsAuthenticated
 from .permissions import IsStaffOrReadOnly
 from .pagination import StudentPagination
+from .filters import StudentFilter
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import SearchFilter
+
 
 from rest_framework.generics import(
     ListCreateAPIView,
@@ -38,7 +42,23 @@ class StudentViewSet(ModelViewSet):
 
     pagination_class =StudentPagination
 
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    filterset_class = StudentFilter
+    search_fields = ["name", "email"]
+
 #---------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
 
 # class StudentListAPIView(APIView):
 #     def get(self, request):
