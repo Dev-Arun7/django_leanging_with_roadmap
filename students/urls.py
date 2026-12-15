@@ -2,7 +2,7 @@ from django.urls import path
 from . import views
 from django.contrib.auth import views as auth_views
 from django.urls import reverse_lazy
-from .views import (home,StudentListView, StaffListView, StaffDetailView,)
+from .views import (home,StudentListView, StaffListView, StaffDetailView, StudentAPIListView)
 
 
 urlpatterns = [
@@ -75,4 +75,5 @@ urlpatterns = [
     path("staff/", StaffListView.as_view(), name="staff-list"),
     path("staff/<int:pk>/",StaffDetailView.as_view(), name="staff-detail"),
     path("student-count/", views.student_count, name="student_count"),
+    path("students-api-page/", views.StudentAPIListView.as_view(), name="studet_api_list"),
     ]

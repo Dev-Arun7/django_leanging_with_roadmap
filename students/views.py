@@ -445,3 +445,8 @@ def student_count(request):
         logger.info("Student count retrieved from cache.")
 
     return HttpResponse(f"Total students: {count}")
+
+
+# View for the students list page using DRF api
+class StudentAPIListView(LoginRequiredMixin, TemplateView):
+    template_name = "students/student_api_list.html"

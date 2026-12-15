@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'students.apps.StudentsConfig',  # Changed: use our custom AppConfig
     'courses',
     'rest_framework',
+    'django_filters',
 ]
 
 MIDDLEWARE = [
