@@ -1,8 +1,11 @@
-class StudentAPIListView(LoginRequiredMixin, TemplateView):
-    template_name = "students/student_api_list.html"
 
-path(
-    "students-api-page/",
-    views.StudentAPIListView.as_view(),
-    name="student_api_list"
-),
+HTTP 200 OK
+Allow: POST, OPTIONS
+Content-Type: application/json
+Vary: Accept
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQ4NDMwNSwiaWF0IjoxNzk3Mzk3OTA1LCJqdGkiOiI0NjI5NWM0Y2U2Mzc0NTMxYmUxMzg2NzU2ZDFhYmMzMCIsInVzZXJfaWQiOiI0In0.syOA3oiI4Y17-9VenKy_8_0fACMtxrtavENCZqPC_vU",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3Mzk4MjA1LCJpYXQiOjE3OTczOTc5MDUsImp0aSI6Ijg2ZThlNDgzNDllZTQ2NWZhODhlOTcxYmM1ZjQxZTcwIiwidXNlcl9pZCI6IjQifQ.BJzitMM_Ye8aOIxCTvSqfrkL8MgKzI32jL5gnlNLVm8"
+}
+

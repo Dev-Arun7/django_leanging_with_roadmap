@@ -15,3 +15,11 @@ class StudentSerializer(serializers.ModelSerializer):
             )
 
         return value
+
+    def validate_age(self, value):
+        if value < 5 or value > 100:
+            raise serializers.ValidationError(
+                "Age must be between 5 and 100."
+            )
+
+        return value

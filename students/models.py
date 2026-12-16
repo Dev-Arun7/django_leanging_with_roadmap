@@ -19,8 +19,6 @@ class StudentQuerySet(models.QuerySet):
         return self.filter(name__startswith=letter)
 
 
-
-
 class Student(models.Model):
     objects = StudentQuerySet.as_manager() # added custom query set
     name = models.CharField(max_length=100)

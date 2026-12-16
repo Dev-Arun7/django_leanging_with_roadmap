@@ -176,3 +176,14 @@ LOGGING = {
         },
     },
 }
+
+# Django REST Framework settings
+REST_FRAMEWORK = {
+    "EXCEPTION_HANDLER": "students.exceptions.custom_exception_handler",
+
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.BasicAuthentication",
+    ],
+}
