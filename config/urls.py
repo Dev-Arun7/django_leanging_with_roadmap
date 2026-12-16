@@ -19,7 +19,10 @@ from django.urls import path, include
 # NEW: imports for serving uploaded files during development
 from django.conf import settings
 from django.conf.urls.static import static
-
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
 
 
 urlpatterns = [
@@ -27,7 +30,9 @@ urlpatterns = [
     path('students/', include('students.urls')),
     path('students_api/', include('students.api_urls')),
     path('course_api/', include('courses.api_urls')),
-    path("api-auth/", include("rest_framework.urls"))
+    path("api-auth/", include("rest_framework.urls")),
+    path("api/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
+    path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
 ]
 
 # NEW: serve uploaded files during development
