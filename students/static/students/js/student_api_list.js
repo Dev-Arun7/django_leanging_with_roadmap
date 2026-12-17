@@ -135,7 +135,18 @@ async function loadStudents(url, pageNumber) {
 
     try {
 
-        const response = await fetch(url);
+        const accessToken = sessionStorage.getItem("access_token");
+
+        if (!accessToken) {
+            window.location.href = "/students/jwt-login/";
+            return;
+        }
+
+        const response = await fetch(url, {
+            headers: {
+                "Authorization": `Bearer ${accessToken}`
+            }
+        });
 
         // Handle authentication errors
         if (response.status === 401 || response.status === 403) {

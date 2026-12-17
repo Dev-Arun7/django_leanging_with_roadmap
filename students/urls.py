@@ -75,5 +75,8 @@ urlpatterns = [
     path("staff/", StaffListView.as_view(), name="staff-list"),
     path("staff/<int:pk>/",StaffDetailView.as_view(), name="staff-detail"),
     path("student-count/", views.student_count, name="student_count"),
-    path("students-api-page/", views.StudentAPIListView.as_view(), name="studet_api_list"),
+    path("students-api-page/", views.StudentAPIListView.as_view(), name="student_api_list"),\
+    path("jwt-login/",views.JWTLoginView.as_view(),name="jwt_login"),
+    path("add-student-api/",views.AddStudentAPIView.as_view(),name="add_student_api"),
+    path("edit-student-api/<int:student_id>/",views.EditStudentAPIView.as_view(),name="edit_student_api"),
     ]
