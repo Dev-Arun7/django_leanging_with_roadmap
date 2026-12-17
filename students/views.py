@@ -448,5 +448,17 @@ def student_count(request):
 
 
 # View for the students list page using DRF api
-class StudentAPIListView(LoginRequiredMixin, TemplateView):
+class StudentAPIListView(TemplateView):
     template_name = "students/student_api_list.html"
+
+
+class JWTLoginView(TemplateView):
+    template_name = "students/jwt_login.html"
+
+
+class AddStudentAPIView(TemplateView):
+    template_name = "students/add_student_api.html"
+
+
+class EditStudentAPIView(TemplateView):
+    template_name = "students/edit_student_api.html"

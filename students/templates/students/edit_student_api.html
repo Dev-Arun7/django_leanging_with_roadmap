@@ -1,0 +1,56 @@
+{% extends 'students/base.html' %}
+{% load static %}
+
+{% block title %}
+Edit Student
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Edit Student</h1>
+
+    <p class="subtitle">Update student information</p>
+
+    <form id="edit-student-form">
+
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+
+        <div>
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" required>
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div>
+            <label for="image">Image</label>
+            <input type="file" id="image" name="image">
+        </div>
+
+        <div>
+            <label for="document">Document</label>
+            <input type="file" id="document" name="document">
+        </div>
+
+        <button type="submit" id="submit-button">
+            Update Student
+        </button>
+
+        <p id="form-message"></p>
+
+    </form>
+
+</div>
+
+<script src="{% static 'students/js/api.js' %}"></script>
+<script src="{% static 'students/js/edit_student.js' %}"></script>
+
+{% endblock %}
