@@ -24,7 +24,11 @@ load_dotenv(BASE_DIR / ".env")
 
 
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "146.0.238.114",
+    "127.0.0.1",
+    "localhost",
+]
 
 
 # Application definition
@@ -134,7 +138,7 @@ MAILERS = {
 }
 
 
-SECRET_KEY = os.getenv("SECRET_KEY")
+SECRET_KEY = os.environ["SECRET_KEY"]
 
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
